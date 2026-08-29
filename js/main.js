@@ -29,7 +29,7 @@ const products = [
         rating: 5,
         reviews: 128,
         badge: 'new',
-        icon: '👕'
+        icon: 'Clothing'
     },
     {
         id: 2,
@@ -40,7 +40,7 @@ const products = [
         rating: 5,
         reviews: 256,
         badge: 'new',
-        icon: '🎧'
+        icon: 'Technology'
     },
     {
         id: 3,
@@ -51,7 +51,7 @@ const products = [
         rating: 4,
         reviews: 89,
         badge: 'sale',
-        icon: '⌚'
+        icon: 'Watch'
     },
     {
         id: 4,
@@ -62,7 +62,7 @@ const products = [
         rating: 5,
         reviews: 67,
         badge: null,
-        icon: '🧥'
+        icon: 'Jacket'
     },
     {
         id: 5,
@@ -84,7 +84,7 @@ const products = [
         rating: 5,
         reviews: 198,
         badge: 'new',
-        icon: '👟'
+        icon: 'Sneakers'
     },
     {
         id: 7,
@@ -327,7 +327,7 @@ function setupEventListeners() {
     if (mobileMenuBtn && navLinks) {
         mobileMenuBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
-            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            mobileMenuBtn.textContent = navLinks.classList.contains('active') ? 'Close' : 'Menu';
         });
     }
 }
