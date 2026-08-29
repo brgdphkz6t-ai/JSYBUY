@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JsyBuy - Premium Clothing & Tech | Channel Islands, UK & Europe</title>
+    <meta name="description" content="JsyBuy supplies premium clothing and tech to Channel Islands, UK and Europe. Shop the latest fashion and technology with fast delivery.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo"><span class="logo-jsy">JSY</span><span class="logo-buy">BUY</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <button class="icon-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button class="icon-btn" aria-label="Wishlist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </button>
+                <button class="icon-btn" id="cartBtn" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn">Menu</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay"></div>
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" id="closeCart">Close</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be injected here -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">£0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shipping">£9.99</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">£0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+            <a href="#products" class="continue-shopping">Continue Shopping</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-particles"></div>
+            
+            <div class="hero-content">
+                <span class="hero-badge">Premium Quality Products</span>
+                <h1 class="hero-title">
+                    Welcome to <span>JsyBuy</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Your premier destination for high-quality clothing and cutting-edge technology. 
+                    We supply fashion-forward apparel and innovative tech solutions across the Channel Islands, UK, and Europe.
+                </p>
+                
+                <div class="hero-locations">
+                    <div class="location-item">
+                        <span class="location-icon"></span>
+                        Channel Islands
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon"></span>
+                        United Kingdom
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon"></span>
+                        Europe
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#categories" class="btn btn-secondary">Browse Categories</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories section-padding" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Categories</span>
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-subtitle">Discover our curated collection of premium clothing and cutting-edge technology products with brands</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterByCategory('clothing')">
+                        <div class="category-image">
+                            <span class="category-icon">Clothing</span>
+                            <div class="category-overlay"></div>
+                            <span class="category-arrow">→</span>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Clothing</h3>
+                            <p class="category-count">Premium fashion & apparel</p>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="filterByCategory('tech')">
+                        <div class="category-image">
+                            <span class="category-icon">Technology</span>
+                            <div class="category-overlay"></div>
+                            <span class="category-arrow">→</span>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Technology</h3>
+                            <p class="category-count">Latest gadgets & electronics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="filterByCategory('all')">
+                        <div class="category-image">
+                            <span class="category-icon">All</span>
+                            <div class="category-overlay"></div>
+                            <span class="category-arrow">→</span>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">All Products</h3>
+                            <p class="category-count">View entire collection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands Section -->
+        <section class="brands section-padding" id="brands">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Our Brands</span>
+                    <h2 class="section-title">Popular Clothing & Tech Brands</h2>
+                    <p class="section-subtitle">We partner with the world's leading brands to bring you premium quality products</p>
+                </div>
+                
+                <div class="brands-grid">
+                    <div class="brand-category">
+                        <h3 class="brand-category-title">Clothing Brands</h3>
+                        <div class="brands-logos">
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">NIKE</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">ADIDAS</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">PUMA</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">SUPREME</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">OFF-WHITE</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">ZARA</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="brand-category">
+                        <h3 class="brand-category-title">Technology Brands</h3>
+                        <div class="brands-logos">
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">APPLE</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">SAMSUNG</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">SONY</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">BOSE</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">LOGITECH</div>
+                            </div>
+                            <div class="brand-logo">
+                                <div class="brand-placeholder">RAZER</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products section-padding" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Featured Products</span>
+                    <h2 class="section-title">Our Best Sellers</h2>
+                    <p class="section-subtitle">Handpicked selection of our most popular clothing and tech items</p>
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">All Products</button>
+                    <button class="filter-tab" data-category="clothing">Clothing</button>
+                    <button class="filter-tab" data-category="tech">Technology</button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be injected by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews section-padding" id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Customer Reviews</span>
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Real reviews from verified customers across Channel Islands, UK & Europe</p>
+                </div>
+                
+                <div class="reviews-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">15K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Orders Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+                
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">JD</div>
+                            <div class="review-info">
+                                <h4>James Davidson</h4>
+                                <p class="review-location">Jersey, Channel Islands</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">"Absolutely love the quality of clothing from JsyBuy! The hoodie I ordered arrived within 2 days to Jersey. The fit is perfect and the material is premium. Will definitely be ordering more!"</p>
+                        <div class="review-product">
+                            <div class="review-product-img">Hoodie</div>
+                            <span class="review-product-name">Premium Hoodie Black</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">SM</div>
+                            <div class="review-info">
+                                <h4>Sarah Mitchell</h4>
+                                <p class="review-location">London, UK</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">"The wireless earbuds are incredible! Sound quality rivals brands twice the price. Fast shipping to London and excellent customer service. JsyBuy is now my go-to for tech!"</p>
+                        <div class="review-product">
+                            <div class="review-product-img">Headphones</div>
+                            <span class="review-product-name">Wireless Earbuds Pro</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">MP</div>
+                            <div class="review-info">
+                                <h4>Michael Peterson</h4>
+                                <p class="review-location">Amsterdam, Europe</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">"Impressed with the smart watch! All features work flawlessly and battery life is amazing. Delivery to Netherlands was smooth and tracking was accurate. Highly recommend!"</p>
+                        <div class="review-product">
+                            <div class="review-product-img">Watch</div>
+                            <span class="review-product-name">Smart Watch Ultra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo"><span class="logo-jsy">JSY</span><span class="logo-buy">BUY</span></a>
+                    <p class="footer-description">
+                        Your trusted source for premium clothing and technology. 
+                        Delivering quality products to Channel Islands, UK, and Europe with exceptional service.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#0a0a0a"></polygon></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="#categories" class="footer-link">Categories</a></li>
+                        <li><a href="#products" class="footer-link">Products</a></li>
+                        <li><a href="#reviews" class="footer-link">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">Shipping Info</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link">Channel Islands</li>
+                        <li class="footer-link">support@jsybuy.com</li>
+                        <li class="footer-link">+44 1234 567890</li>
+                        <li class="footer-link">Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 JsyBuy. All rights reserved.</p>
+                <div class="payment-methods">
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>Bank Transfer</span>
+                    <span>Mobile App</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function filterByCategory(category) {
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.category === category) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Scroll to products section
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
