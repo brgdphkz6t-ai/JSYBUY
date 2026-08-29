@@ -109,6 +109,17 @@ button {
     font-weight: 800;
     letter-spacing: 2px;
     color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.logo-tagline {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--gray-light);
+    letter-spacing: 0.5px;
+    margin-top: 0.3rem;
 }
 
 .highlight {
