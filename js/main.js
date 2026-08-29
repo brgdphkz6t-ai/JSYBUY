@@ -234,7 +234,7 @@ function updateCartUI() {
         if (cart.length === 0) {
             cartItemsContainer.innerHTML = `
                 <div class="empty-cart">
-                    <div class="empty-cart-icon">🛒</div>
+                    <div class="empty-cart-icon"></div>
                     <p>Your cart is empty</p>
                 </div>
             `;
