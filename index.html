@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JsyBuy - Premium Clothing & Tech | Channel Islands, UK & Europe</title>
+    <meta name="description" content="JsyBuy supplies premium clothing and tech to Channel Islands, UK and Europe. Shop the latest fashion and technology with fast delivery.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">JsyBuy</a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="#categories" class="nav-link">Categories</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <button class="icon-btn">🔍</button>
+                <button class="icon-btn">♡</button>
+                <button class="icon-btn" id="cartBtn">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay"></div>
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be injected here -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">£0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="shipping">£9.99</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="total">£0.00</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+            <a href="#products" class="continue-shopping">Continue Shopping</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-particles"></div>
+            
+            <div class="hero-content">
+                <span class="hero-badge">Premium Quality Products</span>
+                <h1 class="hero-title">
+                    Welcome to <span>JsyBuy</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Your premier destination for high-quality clothing and cutting-edge technology. 
+                    We supply fashion-forward apparel and innovative tech solutions across the Channel Islands, UK, and Europe.
+                </p>
+                
+                <div class="hero-locations">
+                    <div class="location-item">
+                        <span class="location-icon">📍</span>
+                        Channel Islands
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon">🇬🇧</span>
+                        United Kingdom
+                    </div>
+                    <div class="location-item">
+                        <span class="location-icon">🇪🇺</span>
+                        Europe
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="#categories" class="btn btn-secondary">Browse Categories</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories section-padding" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Browse By Category</span>
+                    <h2 class="section-title">Shop by Category</h2>
+                    <p class="section-subtitle">Discover our curated collection of premium clothing and cutting-edge technology products</p>
+                </div>
+                
+                <div class="categories-grid">
+                    <div class="category-card" onclick="filterByCategory('clothing')">
+                        <div class="category-image">
+                            <span class="category-icon">👕</span>
+                            <div class="category-overlay"></div>
+                            <span class="category-arrow">→</span>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Clothing</h3>
+                            <p class="category-count">Premium fashion & apparel</p>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="filterByCategory('tech')">
+                        <div class="category-image">
+                            <span class="category-icon">🎧</span>
+                            <div class="category-overlay"></div>
+                            <span class="category-arrow">→</span>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">Technology</h3>
+                            <p class="category-count">Latest gadgets & electronics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="filterByCategory('all')">
+                        <div class="category-image">
+                            <span class="category-icon">✨</span>
+                            <div class="category-overlay"></div>
+                            <span class="category-arrow">→</span>
+                        </div>
+                        <div class="category-content">
+                            <h3 class="category-name">All Products</h3>
+                            <p class="category-count">View entire collection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products section-padding" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Featured Products</span>
+                    <h2 class="section-title">Our Best Sellers</h2>
+                    <p class="section-subtitle">Handpicked selection of our most popular clothing and tech items</p>
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-category="all">All Products</button>
+                    <button class="filter-tab" data-category="clothing">Clothing</button>
+                    <button class="filter-tab" data-category="tech">Technology</button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be injected by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews section-padding" id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Customer Reviews</span>
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Real reviews from verified customers across Channel Islands, UK & Europe</p>
+                </div>
+                
+                <div class="reviews-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">15K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Average Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Orders Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Satisfaction Rate</div>
+                    </div>
+                </div>
+                
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">JD</div>
+                            <div class="review-info">
+                                <h4>James Davidson</h4>
+                                <p class="review-location">Jersey, Channel Islands</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Absolutely love the quality of clothing from JsyBuy! The hoodie I ordered arrived within 2 days to Jersey. The fit is perfect and the material is premium. Will definitely be ordering more!"</p>
+                        <div class="review-product">
+                            <div class="review-product-img">👕</div>
+                            <span class="review-product-name">Premium Hoodie Black</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">SM</div>
+                            <div class="review-info">
+                                <h4>Sarah Mitchell</h4>
+                                <p class="review-location">London, UK</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"The wireless earbuds are incredible! Sound quality rivals brands twice the price. Fast shipping to London and excellent customer service. JsyBuy is now my go-to for tech!"</p>
+                        <div class="review-product">
+                            <div class="review-product-img">🎧</div>
+                            <span class="review-product-name">Wireless Earbuds Pro</span>
+                        </div>
+                    </div>
+                    
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">MP</div>
+                            <div class="review-info">
+                                <h4>Michael Peterson</h4>
+                                <p class="review-location">Amsterdam, Europe</p>
+                            </div>
+                        </div>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Impressed with the smart watch! All features work flawlessly and battery life is amazing. Delivery to Netherlands was smooth and tracking was accurate. Highly recommend!"</p>
+                        <div class="review-product">
+                            <div class="review-product-img">⌚</div>
+                            <span class="review-product-name">Smart Watch Ultra</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo">JsyBuy</a>
+                    <p class="footer-description">
+                        Your trusted source for premium clothing and technology. 
+                        Delivering quality products to Channel Islands, UK, and Europe with exceptional service.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘</a>
+                        <a href="#" class="social-link">📸</a>
+                        <a href="#" class="social-link">🐦</a>
+                        <a href="#" class="social-link">📹</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="#categories" class="footer-link">Categories</a></li>
+                        <li><a href="#products" class="footer-link">Products</a></li>
+                        <li><a href="#reviews" class="footer-link">Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Contact Us</a></li>
+                        <li><a href="#" class="footer-link">Shipping Info</a></li>
+                        <li><a href="#" class="footer-link">Returns</a></li>
+                        <li><a href="#" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li class="footer-link">📍 Channel Islands</li>
+                        <li class="footer-link">📧 support@jsybuy.com</li>
+                        <li class="footer-link">📞 +44 1234 567890</li>
+                        <li class="footer-link">🕐 Mon-Fri: 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 JsyBuy. All rights reserved.</p>
+                <div class="payment-methods">
+                    <span>💳</span>
+                    <span>🏦</span>
+                    <span>📱</span>
+                    <span>🔒</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function filterByCategory(category) {
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.category === category) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Scroll to products section
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
