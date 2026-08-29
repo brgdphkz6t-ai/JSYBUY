@@ -73,7 +73,7 @@ const products = [
         rating: 4,
         reviews: 342,
         badge: 'sale',
-        icon: '⌨️'
+        icon: 'Keyboard'
     },
     {
         id: 6,
@@ -95,7 +95,7 @@ const products = [
         rating: 4,
         reviews: 156,
         badge: null,
-        icon: '📷'
+        icon: 'Webcam'
     },
     {
         id: 8,
@@ -106,7 +106,7 @@ const products = [
         rating: 4,
         reviews: 78,
         badge: 'sale',
-        icon: '👖'
+        icon: 'Pants'
     }
 ];
 
@@ -144,8 +144,12 @@ function renderProducts(productsToRender) {
                 <span class="product-img">${product.icon}</span>
                 ${product.badge ? `<div class="product-badges"><span class="product-badge badge-${product.badge}">${product.badge}</span></div>` : ''}
                 <div class="product-actions">
-                    <button class="action-btn" onclick="addToWishlist(${product.id})">♡</button>
-                    <button class="action-btn" onclick="quickView(${product.id})">👁</button>
+                    <button class="action-btn" onclick="addToWishlist(${product.id})" aria-label="Add to wishlist">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                    <button class="action-btn" onclick="quickView(${product.id})" aria-label="Quick view">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
                 </div>
             </div>
             <div class="product-info">
@@ -251,7 +255,9 @@ function updateCartUI() {
                                 <span class="quantity-display">${item.quantity}</span>
                                 <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
                             </div>
-                            <button class="remove-item" onclick="removeFromCart(${item.id})">🗑</button>
+                            <button class="remove-item" onclick="removeFromCart(${item.id})" aria-label="Remove item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            </button>
                         </div>
                     </div>
                 </div>

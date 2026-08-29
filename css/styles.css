@@ -128,15 +128,44 @@ button {
 .logo {
     font-size: 2rem;
     font-weight: 900;
-    background: var(--gradient-orange);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
     letter-spacing: -1px;
     transition: transform var(--transition-fast);
 }
 
+.logo-jsy {
+    color: var(--white);
+}
+
+.logo-buy {
+    background: var(--gradient-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
 .logo:hover {
+    transform: scale(1.05);
+}
+
+.footer-logo {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    transition: transform var(--transition-fast);
+}
+
+.footer-logo .logo-jsy {
+    color: var(--white);
+}
+
+.footer-logo .logo-buy {
+    background: var(--gradient-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.footer-logo:hover {
     transform: scale(1.05);
 }
 
