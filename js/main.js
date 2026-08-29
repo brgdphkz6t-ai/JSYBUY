@@ -156,7 +156,10 @@ function renderProducts(productsToRender) {
                 <div class="product-category">${product.category}</div>
                 <h3 class="product-name">${product.name}</h3>
                 <div class="product-rating">
-                    <span class="stars">${'★'.repeat(product.rating)}${'☆'.repeat(5 - product.rating)}</span>
+                    <span class="stars">
+                        ${Array(product.rating).fill('<svg class="star-icon-small" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
+                        ${Array(5 - product.rating).fill('<svg class="star-icon-small star-empty" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>').join('')}
+                    </span>
                     <span class="rating-count">(${product.reviews})</span>
                 </div>
                 <div class="product-price">
